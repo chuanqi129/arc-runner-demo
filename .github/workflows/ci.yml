@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      sleep:
+        defult: '60'
+
 
 jobs:
   hello:
@@ -17,6 +21,10 @@ jobs:
           echo "User:     $(whoami)"
           echo "PWD:      $(pwd)"
           echo "CPU cores: $(nproc)"
+      - name: Sleep
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          sleep 300
 
       - name: Checkout
         uses: actions/checkout@v4
