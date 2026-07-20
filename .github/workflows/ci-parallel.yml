@@ -1,0 +1,22 @@
+name: Parallel Jobs (Multi-Node Demo)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  parallel:
+    runs-on: arc-runner-set
+    strategy:
+      matrix:
+        task: [build-1, build-2, build-3]
+    steps:
+      - name: Job info
+        run: |
+          echo "=== Task: ${{ matrix.task }} ==="
+          echo "Hostname: $(hostname)"
+          echo "Node:     ${KUBERNETES_NODE_NAME:-unknown}"
+          echo "Pod:      $(hostname)"
+          echo "CPU cores: $(nproc)"
+          echo "Started:  $(date -u +%H:%M:%S)"
+          sleep 10
+          echo "Finished: $(date -u +%H:%M:%S)"

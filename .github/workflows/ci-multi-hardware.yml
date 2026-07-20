@@ -1,0 +1,39 @@
+name: Multi-Hardware Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: arc-runner-cpu
+    steps:
+      - name: CPU build job
+        run: |
+          echo "=== CPU Runner ==="
+          echo "Hostname: $(hostname)"
+          echo "This job runs on CPU-only nodes"
+          echo "Suitable for: build, lint, unit tests"
+          echo "CPU cores: $(nproc)"
+
+      - uses: actions/checkout@v4
+
+      - name: Run build test
+        run: python3 test_hello.py
+
+  gpu-test:
+    runs-on: arc-runner-gpu
+    needs: build
+    steps:
+      - name: GPU test job
+        run: |
+          echo "=== GPU Runner ==="
+          echo "Hostname: $(hostname)"
+          echo "This job runs on GPU-capable nodes"
+          echo "Suitable for: model training, GPU tests"
+          echo "Checking for GPU:"
+          nvidia-smi 2>/dev/null || echo "No GPU available (expected in demo/kind environment)"
+
+      - uses: actions/checkout@v4
+
+      - name: Run test
+        run: python3 test_hello.py

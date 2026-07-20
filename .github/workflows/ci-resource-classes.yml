@@ -1,0 +1,27 @@
+name: Resource Classes Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  small-job:
+    runs-on: arc-runner-small
+    steps:
+      - name: Check resources (small runner)
+        run: |
+          echo "=== Small Runner (1 CPU, 1Gi RAM) ==="
+          echo "Hostname: $(hostname)"
+          echo "CPU cores visible: $(nproc)"
+          echo "Memory: $(free -h 2>/dev/null | grep Mem | awk '{print $2}' || echo 'N/A')"
+          echo "CPU quota: $(cat /sys/fs/cgroup/cpu.max 2>/dev/null || cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us 2>/dev/null || echo 'N/A')"
+
+  large-job:
+    runs-on: arc-runner-large
+    steps:
+      - name: Check resources (large runner)
+        run: |
+          echo "=== Large Runner (4 CPU, 4Gi RAM) ==="
+          echo "Hostname: $(hostname)"
+          echo "CPU cores visible: $(nproc)"
+          echo "Memory: $(free -h 2>/dev/null | grep Mem | awk '{print $2}' || echo 'N/A')"
+          echo "CPU quota: $(cat /sys/fs/cgroup/cpu.max 2>/dev/null || cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us 2>/dev/null || echo 'N/A')"
